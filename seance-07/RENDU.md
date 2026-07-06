@@ -1,22 +1,21 @@
 # Rendu — Séance 7
 
-**Nom et prénom :** <Votre nom complet>
-**Identifiant GitHub :** <votre-username>
-**Date de soumission :** <JJ/MM/AAAA>
+**Nom et prénom :** HODIA Essotom  
+**Identifiant GitHub :** H4FullStackDev  
+**Date de soumission :** 06/07/2026
 
 ## Résumé de la séance
 
-<2-4 lignes : cluster Kafka 3 brokers déployé, flotte de bus simulée en flux continu,
-tolérance aux pannes observée, Spark Structured Streaming consommant et agrégeant le flux vers MinIO.>
+Au cours de cette séance, j'ai déployé un cluster Kafka composé de trois brokers en mode KRaft avec Kafka UI pour son administration. J'ai ensuite créé un topic partitionné, produit et consommé des messages avec Python, simulé une flotte de 100 bus envoyant leurs positions en continu et vérifié la tolérance aux pannes du cluster. Enfin, j'ai utilisé Spark Structured Streaming pour consommer le flux Kafka, réaliser des agrégations temporelles et enregistrer les résultats dans MinIO.
 
 ## Étapes principales
 
-1. Déploiement du cluster Kafka (3 brokers, mode KRaft) + Kafka UI.
-2. Création du topic `anfa-positions-bus` (3 partitions, réplication 3).
-3. Premier producer/consumer Python pour comprendre la mécanique.
-4. Simulation de 100 bus envoyant leur position en continu.
-5. Démonstration de tolérance aux pannes (arrêt d'un broker).
-6. Spark Structured Streaming : lecture console, puis agrégation en fenêtre vers MinIO.
+1. Déploiement du cluster Kafka (3 brokers, mode KRaft) avec Kafka UI.
+2. Création du topic `anfa-positions-bus` avec 3 partitions et un facteur de réplication de 3.
+3. Utilisation d'un producer et d'un consumer Python pour comprendre le fonctionnement de Kafka.
+4. Simulation d'une flotte de 100 bus publiant leurs positions GPS en continu.
+5. Validation de la tolérance aux pannes en arrêtant un broker puis en observant la continuité du service.
+6. Consommation du flux avec Spark Structured Streaming, agrégation des données par fenêtre de temps et stockage des résultats dans MinIO.
 
 ## Captures d'écran
 
@@ -37,13 +36,12 @@ tolérance aux pannes observée, Spark Structured Streaming consommant et agrég
 
 ## Réflexion personnelle
 
-<3-5 lignes : dans quel cas utiliseriez-vous Kafka + Spark Streaming plutôt que le pipeline batch
-Airflow + Spark vu en séance 5-6 ? Qu'est-ce que la réplication à 3 brokers vous a concrètement montré ?>
+Kafka et Spark Structured Streaming sont particulièrement adaptés aux applications nécessitant un traitement des données en temps réel, comme le suivi de véhicules, les systèmes de surveillance, les plateformes financières ou les objets connectés. Contrairement au pipeline batch utilisant Airflow et Spark, qui traite les données de manière planifiée, cette architecture permet d'obtenir des résultats quasi instantanément. La réplication sur trois brokers m'a montré qu'un cluster Kafka peut continuer à fonctionner même lorsqu'un broker devient indisponible, sans perte de données ni interruption du flux, grâce au basculement automatique du leadership des partitions.
 
 ## Réponses aux exercices d'application
 
-<À compléter d'après les énoncés fournis avec l'assignment.>
+À compléter selon les exercices demandés par l'enseignant.
 
 ## Difficultés rencontrées
 
-<Aucune | Décrivez brièvement.>
+Lors de la séance, l'interface Kafka UI n'était pas accessible via `http://localhost:8085` sous Windows. Le problème a été résolu en utilisant `http://127.0.0.1:8085`. Les autres étapes se sont déroulées conformément au TP.
